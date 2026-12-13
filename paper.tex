@@ -17,12 +17,12 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For each eligible odd landing through a large floor, we bound the probability of arriving there with a logarithmic deadline on the final stretch from the twentieth power of the floor. The bounds have reciprocal order up to arbitrary fixed powers. We also give simultaneous tail bounds for shortcut time and odd count, and a separate Lean proof of an explicit finite descent estimate. The landing lower bound uses a uniform cylinder estimate from a preprint of Valbuena. The Collatz conjecture remains open.
+For each positive odd integer coprime to three and at most a large floor, we bound the probability of arriving there with a logarithmic deadline on the final stretch from the twentieth power of the floor. The bounds have reciprocal order up to arbitrary fixed powers. We also give simultaneous tail bounds for shortcut time and odd count, and a separate Lean proof of an explicit finite descent estimate. The landing lower bound uses a uniform cylinder estimate from a preprint of Valbuena. The Collatz conjecture remains open.
 \end{abstract}
 
 \section{Two clocks and a specified landing}
 The shortcut map is $T(x)=x/2$ on even integers and $(3x+1)/2$ on odd integers.
-Let \(T\) denote the shortcut Collatz map, let \(x\) be uniform among the integers from 1 through \(\lfloor X\rfloor\), and set
+Let \(x\) be uniform among the integers from 1 through \(\lfloor X\rfloor\), and set
 \[
   \tau_R=\inf\{t\ge0:T^t x\le R\},\qquad
   K_t=\#\{0\le i<t:T^ix\text{ odd}\},\qquad H=\ln(X/R).
@@ -45,7 +45,7 @@ For every \(0<c<c_0\) there is a constant \(C=C(c)\) such that, uniformly for al
 \end{theorem}
 The two clocks can be added to obtain the ordinary time to the same floor. An intermediate value omitted by an odd shortcut exceeds its input. In particular putting \(u=c\ln R\) gives a power error for a finite deadline centered at the drift prediction. There is no assumption about the behavior after the first passage, the absence of other cycles, or the growth of a hypothetical unbounded orbit.
 
-For an integer \(a\ge2\) take \(R=a^{20}\). For \(x>a\) with \(\tau_a<\infty\), put \(r=T^{\tau_a}x\) and let \(v\) be its odd part. Thus \(a/2<r\le a\), and \(r\) is uniquely determined by \(a,v\) by doubling \(v\) as long as it stays at most \(a\). This follows because an odd shortcut increases its input above 1. In particular \(v\) is the first odd state at most \(a\). Let \(P_X(a,v,D)\) be the probability under uniform sampling through \(X\) of these conditions together with
+For an integer \(a\ge2\) take \(R=a^{20}\). For \(x>a\) with \(\tau_a<\infty\), put \(r=T^{\tau_a}x\) and let \(v\) be its odd part. Thus \(a/2<r\le a\), and \(r\) is uniquely determined by \(a,v\) by doubling \(v\) as long as it stays at most \(a\). This follows because an odd shortcut increases its input above 1. In particular \(v\) is the first odd state at most \(a\). Let \(P_X(a,v,D)\) be the number of integers $a<x\le X$ with finite entry and specified odd part $v$, divided by $\lfloor X\rfloor$, imposing also the condition
 \[
                         \tau_a-\tau_R\le D.
 \]
@@ -66,10 +66,10 @@ The bounds hold simultaneously for all the eligible \(v\) with the same constant
 \end{theorem}
 Thus if a particular label receives probability at least \(a^{-\beta}\) from starts above \(a\), for fixed \(0\le\beta<1\), all but a vanishing fraction of those arrivals take more than \(a^\gamma\) rows after entry through \(R\) for any \(\gamma<(1-\beta)/2\). Choose \(\epsilon/3<(1-\beta)/2\) in the upper bound. This conclusion applies even when the upper cutoff varies with \(a\).
 
-An odd unit means a positive odd integer prime to three. Only the lower bound in Theorem 2 uses the unit-cylinder estimate from Valbuena's preprint \cite{val}. Both theorems use the published frequency argument of Tao \cite{tao}. All constants in the asymptotic statements may be ineffective. We prove neither convergence of every orbit nor a reciprocal bound for late arrivals.
+An odd unit means a positive odd integer prime to three. Only the lower bound in Theorem 2 uses the unit-cylinder estimate from Valbuena's preprint \cite{val}. Both theorems use the published frequency argument of Tao \cite{tao}. In (1) the constant is independent of $X,R,u$ for fixed $c$. One can take $c_1=(c+c_0)/2$ in Section 3, choose $\alpha$ with $1-H_2(\alpha)=(c_1+c_0)/2$, and use $\epsilon=(c_1/c-1)/12$ there. Thus the geometric block ratio tends to one and the required Fourier decay order grows as $c\uparrow c_0$. We give no numerical value for the implied constants in the frequency estimate or the uniform cylinder minimum. Theorem 2 fixes $\epsilon$ before choosing the deadline constant and the threshold for $a$, independently of $v,X$. We prove neither convergence of every orbit nor a reciprocal bound for late arrivals.
 
 \paragraph{Comparison.}
-Shaik \cite{shaik,transport} treats polylogarithmic descent, centered clocks and transport. Nashida \cite{nashida} gives a formalized fixed-barrier power saving. The treatments in \cite{wren,wren2} reach and pass the entropy exponent for barrier avoidance. The unrestricted landing estimates of \cite{weaver} include misses and give a power larger than $c_0$. Leen \cite{leen} gives relative moderate deviations on a different range. We study upper tails for the two clocks jointly and isolate the part of an individual atom delivered quickly between two specified heights. We make no priority claim for a power saving, a centered clock or a formal descent theorem. The final section gives the exact scope of our independent finite calculation.
+Shaik \cite{shaik,transport} treats polylogarithmic descent, centered clocks and transport. Nashida \cite{nashida} gives a formalized fixed-barrier power saving. The treatments in \cite{wren,wren2} reach and pass the entropy exponent for barrier avoidance. The unrestricted landing estimates of \cite{weaver} include misses and give a power larger than $c_0$. Leen \cite{leen} gives relative moderate deviations on a different range. Avoidance of a fixed barrier concerns a miss even with unlimited time. In (1) the exceptional set also includes finite passages with an atypical time or odd count. Increasing the exponent for misses alone gives no such control on these passages. We study upper tails for the two clocks jointly and isolate the part of an individual atom delivered quickly between two specified heights. We make no priority claim for a power saving, a centered clock or a formal descent theorem. The final section gives the exact scope of our independent finite calculation.
 
 \section{Cost of charging an exceptional record}
 
@@ -83,7 +83,7 @@ For any other source \(y\le Y\) with the same \(r,t,k\), the nonnegative correct
 \[
                        3r(y-x)\le k y .
 \]
-Here and below rank means odd count. Take the smallest record source as \(x\). There are at most \(1+\lfloor kY/(3r)\rfloor\) such sources through \(Y\).
+Take the smallest record source as \(x\). There are at most \(1+\lfloor kY/(3r)\rfloor\) such sources through \(Y\).
 
 Consequently, if \(D\) is any set of integer labels through \(Y\), then
 \[
@@ -113,7 +113,12 @@ When the floor is close. Take \(L=\lceil A(H'+u)\rceil\) with a large absolute \
  \ln(T^j x)=\ln x-\delta j+(K_j-j/2)\ln3+E_j,\qquad
                          0\le E_j\le j/(3R).                        \tag{6}
 \]
-This follows by summing the logarithms of the positive affine factors before the entry. Here \(L/R\) is bounded by the choice of \(B\). Taking \(A\) large forces entry by \(L\), since \(\delta L>H'+2\ln3\sqrt{Lu}+L/(3R)\) for sufficiently large \(R\). On a positive-time entry the state lies in \((R/2,R]\). Substitute it in (6) to obtain the two bounds in (1). Entry at time zero with \(x\ge Ye^{-u}\) implies \(H'\le u\) and gives the bounds too. Bounded floors can be absorbed in \(C\) since \(u\le c\ln R\).
+Indeed, writing $z_i=T^i x$, the ratio $z_{i+1}/z_i$ is $1/2$ on even rows and $(3/2)(1+1/(3z_i))$ on odd rows. Thus
+\[
+ E_j=\sum_{\substack{i<j\\ z_i\ {\rm odd}}}\ln(1+1/(3z_i))
+ \le \sum_{i<j}1/(3z_i)\le j/(3R),
+\]
+since even for $j=\tau_R$ all inputs in the sum exceed $R$. Here \(L/R\) is bounded by the choice of \(B\). Taking \(A\) large forces entry by \(L\), since \(\delta L>H'+2\ln3\sqrt{Lu}+L/(3R)\) for sufficiently large \(R\). On a positive-time entry the state lies in \((R/2,R]\). Substitute it in (6) to obtain the two bounds in (1). Entry at time zero with \(x\ge Ye^{-u}\) implies \(H'\le u\) and gives the bounds too. Bounded floors can be absorbed in \(C\) since \(u\le c\ln R\).
 
 All other source heights in (4). Now \(M=1+\lfloor\log_2 Y\rfloor\ll H'+u\ll_\epsilon e^{\epsilon u}\). Mark a record \(y>R\) as bad if either inequality inside the probabilities in (5) holds in its own shell. Set
 \[
@@ -126,7 +131,13 @@ Beginning with \(x\), cut at the first state at most \(\max(R,y^{1-\kappa})\) fr
    O_\alpha\left(M^3\left[R^{-c_1}+M^2 e^{-2D^2u}\right]\right)
                             \ll_c e^{-u}.                           \tag{7}
 \]
-Here each shell costs its exceptional fraction in reciprocal mass, up to an absolute constant. Use \(R^{-c_1}\le e^{-u c_1/c}\), the choice of \(\epsilon\), and then choose \(D\) sufficiently large.
+Indeed each bad label in shell $h$ contributes at most $2^{-h}$ to the reciprocal sum. Bounding a partial shell by the whole shell, that sum is at most
+\[
+ \sum_{h=\lfloor\log_2 R\rfloor}^{M-1}
+ (2^{-c_1h}+2h e^{-2D^2u})
+ \ll_{c_1}R^{-c_1}+M^2e^{-2D^2u}.
+\]
+The factor $M^3$ comes from (3). After multiplication the two exponents in units of $u$ are at most $3\epsilon-c_1/c$ and $5\epsilon-2D^2$, respectively. Use \(R^{-c_1}\le e^{-u c_1/c}\), the choice of \(\epsilon\), and then choose \(D\) sufficiently large.
 
 Outside this error the path reaches the floor. Summing the centered counts over the cut blocks gives
 \[
@@ -163,7 +174,7 @@ For the entry test, the at most \(R2^{3n}\) starts which could already
 hit the floor within these rows can also be dropped, at cost
 \(O((Y/R)^{-1+3\gamma})\) in proportion. Thus for each \(s\le3n\)
 the test is a common function of the odd output \(y\). Append the
-trajectory of \(y\) with offsets \(s,n\) in time and rank. Values
+trajectory of \(y\) with offsets \(s,n\) in time and odd count. Values
 on the discarded starts can be restored using this function with
 at most twice the discarded cost.
 
@@ -198,7 +209,11 @@ For clarity we detail the extension of Tao's estimate \cite[Lemma 7.2 and Propos
 For a primitive character of modulus \(3^{l+1}\),
 \(\mathbb E[\chi(F_l)h(S_l)]\ll_B l^{-B}\) for any \(|h|\le1\).
 Indeed condition on the sums of consecutive pairs and the final
-singleton. The multiplier is fixed, so the penalty in \cite[(7.5)--(7.10)]{tao}
+singleton. Set $e_i=S_i-S_{i-1}$, $S_0=0$. Given the pair sums and any unpaired last exponent, $h(S_l)$ is fixed and the splits of different pairs are independent. Pair $j$ contributes
+\[
+ 3^{2j-2}2^{-S_{2j}}(2^{e_{2j}}+3)
+\]
+to $F_l$. The character of the sum therefore has conditional expectation equal to a product of the pair averages times a possible singleton of modulus one. The multiplier is fixed, so the penalty in \cite[(7.5)--(7.10)]{tao}
 still bounds the modulus. On a pair with sum three the two orders give offsets 5 and 7 in units of $3^{2j-2}2^{-S_{2j}}$ for pair $j$. Their conditional average contracts by the factor in Lemma 7.2 at each white point. The multiplier can be discarded after taking conditional absolute values. Proposition 7.3 bounds the expectation of the resulting product by every inverse power. Append one random exponent to apply
 Proposition 7.3 at depth \(l+1\). This changes the penalty count by
 at most one and leaves all previous complete pair tests unchanged.
@@ -222,7 +237,14 @@ character modulo \(3^{l+1}\) after scaling by \(3^j2^{-S_j}\).
 The trit average and the indicator that the remaining sum equals
 \(s-S_j\) form a multiplier of modulus at most one depending only
 on the remaining sum. The preceding pair bound therefore applies.
-Parseval and Cauchy–Schwarz give signed mass norm \(O_B(n^{D/2-B})\)
+In detail let $\nu$ be the prefix subprobability and $\sigma$ the signed slice. With unnormalized Fourier sums the conditional suffix estimate gives
+\[
+ \|\sigma\|_1^2\le M\sum_v|\sigma(v)|^2
+ =\sum_\xi|\widehat\sigma(\xi)|^2
+ \ll_B l^{-2B}\sum_\xi|\widehat\nu(\xi)|^2
+ \ll_B l^{-2B} n^D.
+\]
+Here the slice fixes $S_j$ so the suffix factor is common to all its prefixes. Since $l\ge n/10$, this gives signed mass norm \(O_B(n^{D/2-B})\)
 on this slice. Take \(B>D/2+A+4\) to absorb the \(O(n^3)\) choices
 of \(s,j,S_j\). This proves (9).
 
@@ -286,14 +308,14 @@ Put \(H_0=\ln(X/B)\). The maximal estimate used after (5), through \(L=\lceil A_
 Indeed a failure to cross by \(L\) would require a larger centered count at \(L\), and at crossing \(B/2<Y_\rho\le B\). Now \(H'=\ln(Y_\rho/R)\) satisfies (4) and \(H_0+H'=H+O(1)\). The finite source estimate is uniform over these landing heights. Adding the two estimates proves (1).
 
 \section{The upper bound in Theorem 2}
-\subsection{Recovering the rank from the record}
+\subsection{Recovering the odd count from the record}
 
-If two sources within a factor two attain the same running minimum \(r\) at the same time \(t<r\), their ranks coincide. Indeed by (2) both linear terms \(3^k2^{-t}x\) lie in \((2r/3,r]\). Unequal ranks would force their ratio in one direction to be at least \(3/2\). This proves the claim, even with ties. Hence for integer \(H<r\) and integer cutoff \(Y\),
+If two sources within a factor two attain the same running minimum \(r\) at the same time \(t<r\), their odd counts coincide. Indeed by (2) both linear terms \(3^k2^{-t}x\) lie in \((2r/3,r]\). Unequal odd counts would force their ratio in one direction to be at least \(3/2\). This proves the claim, even with ties. Hence for integer \(H<r\) and integer cutoff \(Y\),
 \[
  \#\{Y/2<x\le Y:\text{some record }r\text{ by time }H\}
                  \le (H+1)(1+\lfloor HY/(3r)\rfloor).               \tag{11}
 \]
-Apply the single-rank count at each time. Sum over successive halvings of \(Y\), rounded down. Intervals whose upper cutoff is below \(r\) contribute nothing. On the others the additive one is at most that cutoff divided by \(r\), so the probability is \(O((H+1)^2/r)\).
+Apply the fixed odd count bound at each time. Sum over successive halvings of \(Y\), rounded down. Intervals whose upper cutoff is below \(r\) contribute nothing. On the others the additive one is at most that cutoff divided by \(r\), so the probability is \(O((H+1)^2/r)\).
 
 \subsection{Transport without transferring the deadline to the whole path}
 
@@ -309,7 +331,14 @@ Write $A(y)$ for the odd part of $3y+1$ on positive odd $y$. In this section pas
 \]
 A limsup suffices because the comparison (10) goes from arbitrarily large cutoffs down to a chosen scale.
 
-Let $f_l(z)$ be $3^l$ times the probability that the random offset $F_l$ of the signed comparison is $z$ modulo $3^l$. We use precisely $f_l(z)\ge c>0$ for every unit $z$ and $l\ge1$ from \cite{val}. Conditioning on the first exponent in reverse gives
+Let $f_l(z)$ be $3^l$ times the probability that the random offset $F_l$ of the signed comparison is $z$ modulo $3^l$.
+\paragraph{External input (Valbuena, unit-cylinder corollary).}
+For independent exponents with $\Pr(e_i=d)=2^{-d}$, $d\ge1$, the \href{https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/positive-stationary-envelope.tex#L128-L140}{corollary in \cite{val}} gives an absolute $c>0$ such that
+\[
+ p_l(z)=\Pr\left(\sum_{i=1}^{l}3^{i-1}2^{-S_i}\equiv z\pmod{3^l}\right)
+ \ge c\,3^{-l}\qquad(l\ge1,\ 3\nmid z).
+\]
+Indeed terms beyond $l$ in the stationary series vanish modulo $3^l$ and powers of two are invertible there. Hence $f_l=3^l p_l\ge c$ on units. We invoke this preprint result twice, at depth $l+1$ to retain unit endpoints in the branching argument and at depth $l$ to bound the reciprocal mass. The second use permits a nonunit final predecessor. Conditioning on the first exponent in reverse gives
 $f_{l+1}(z)=\sum_{e:\,2^ez\equiv1\bmod3}3\cdot2^{-e} f_l((2^ez-1)/3)$ with $e\ge1$ and $f_0=1$, so $f_1\le2$ and $f_1$ vanishes on nonunits.
 \subsection{A finite branching lemma}
 
@@ -436,10 +465,10 @@ By (12) at \(R\), the upper limiting probability through arbitrarily large cutof
 \]
 Take \(\theta\) close enough to one and \(\lambda>0\) small enough that the exponent is less than \(1+\epsilon\). The factor one half for restricting to odd starts is absorbed in the constant. This is a lower bound for the limsup of the entrance mass of \(S\). To return to each \(X\ge B\), apply (10) to arbitrary larger cutoffs with stopping scale \(X\). On \(X/2<Y\le X\) the probability \(q_R(Y,S)\) is at most \(3q_R(X,S)\) by containment of the counted starts. The comparison error is \(O_\epsilon(a^{-3})\) uniformly in the larger cutoff. Pass to the upper limit and subtract the possible \(a/\lfloor X\rfloor\). This proves the stated lower bound.
 
-This completes the proof. More generally the same lower bound holds from $X\ge R\exp(a^\xi)$ for any fixed $\xi>0$, increasing the exponent in (10) to exceed $1+3/\xi$. The time allowance for the final stretch is unchanged. The proof also covers $R=a^p$ for any fixed integer $p\ge20$. In the upper bound replace the error exponent $1.0002$ by any $\alpha$ with $1<\alpha<pc_0$ and choose $c$ with $\alpha/p<c<c_0$, increasing the comparison precision past $\alpha+2$. In the lower bound replace $20-19\theta$ by $p-(p-1)\theta$. In particular $p=64$ permits $\alpha=5/2$.
+More generally the same lower bound holds from $X\ge R\exp(a^\xi)$ for any fixed $\xi>0$, increasing the exponent in (10) to exceed $1+3/\xi$. The time allowance for the final stretch is unchanged. The upper bound already applies to smaller $X$. Our comparison gives no such lower estimate for bounded $X/R$, since its error then need not tend to zero. The proof also covers $R=a^p$ for any fixed integer $p\ge20$. In the upper bound replace the error exponent $1.0002$ by any $\alpha$ with $1<\alpha<pc_0$ and choose $c$ with $\alpha/p<c<c_0$, increasing the comparison precision past $\alpha+2$. In the lower bound replace $20-19\theta$ by $p-(p-1)\theta$. In particular $p=64$ permits $\alpha=5/2$.
 
 \section{A finite descent calculation}
-Here is a separate finite theorem. It does not use (1), a density result, or any assertion about subsequent orbits. For natural \(M,L\), let
+We now apply the same fixed-clock multiplicity estimate behind (3) directly to a dense parity block. This gives explicit constants without the signed comparison. The result is a separate finite theorem. It does not use (1), a density result, or any assertion about subsequent orbits. For natural \(M,L\), let
 \[
   E(M,L)=\{0<x<2^M:T^i x\ge 2^{8L}\text{ for every }0\le i\le108M\}.
 \]
@@ -458,12 +487,12 @@ Pick \(t\) minimizing \(2^i(T^i x)^{107}\) on \(0\le i\le108M\). Since the initi
 \]
 But \(256\cdot243^{107}<256^{107}\), so the tested quantity strictly decreases, contradicting minimality. Therefore \(k\ge5L\). The time penalty is important. Taking the smallest visited integer alone might select the last row with no parity bits left to test.
 
-For \(2^h\le y<2^{h+1}\) we have \(8L\le h<M\). Divide the shell into complete intervals of length \(2^{8L}\). Weight each parity word by two to the number of odd rows. The total on each interval is \(3^{8L}\), so the number of possible labels \(y\) is at most \(2^h(6561/8192)^L\) by dividing the total weight by $2^{5L}$ per rich word. At fixed arrival time and rank the record count underlying (3) before summing the clocks gives at most \((107M+1)2^M/2^h\) origins per label. Sum over at most \(M\) shells, \(107M+1\) times and \(107M+1\) ranks. This proves (15).
+For \(2^h\le y<2^{h+1}\) we have \(8L\le h<M\). Divide the shell into complete intervals of length \(2^{8L}\). Weight each parity word by two to the number of odd rows. The total on each interval is \(3^{8L}\), so the number of possible labels \(y\) is at most \(2^h(6561/8192)^L\) by dividing the total weight by $2^{5L}$ per rich word. At fixed arrival time and odd count the record count underlying (3) before summing the clocks gives at most \((107M+1)2^M/2^h\) origins per label. Sum over at most \(M\) shells, \(107M+1\) times and \(107M+1\) odd counts. This proves (15).
 
 If $L=0$ the rich-word condition is vacuous. For the last assertion put $m=\lfloor\log_2 M\rfloor$ and $L=32m$. Use $2^{8L}\le M^{256}$, $2^{10}6561^{32}\le8192^{32}$ and $(107M+1)^3 M^7\le 108^3 M^{10}\le2^{31+10m}$. These finite estimates deteriorate for fixed floor as $M$ increases.
 
-\paragraph{Reproduction.} Run \texttt{lean Records.lean} with Lean 4.36.0. The file verifies the finite descent and polylogarithmic bounds, the record charge and (11), including the counts for arbitrary duplicate-free lists. It does not formalize the analytic theorems. See the
-\href{https://github.com/Aky-lab/collatz-record-passage/releases/tag/v1.0}{versioned source and checks}.
+\paragraph{Reproduction.} Run \texttt{lean Records.lean} with Lean 4.36.0. The file verifies the finite descent and polylogarithmic bounds and the finite counting lemmas behind (3) and (11) for arbitrary duplicate-free lists. Specifically, \texttt{record\_source\_count} gives $1+\lfloor kX/(3r)\rfloor$ at fixed $(r,t,k)$, and \texttt{record\_shell\_deadline} gives $(T+1)(1+\lfloor TX/(3r)\rfloor)$ on $X/2<x\le X$ for $T<r$. The sums over labels and clock pairs in (3) and over shells in (11) are written arguments. The analytic theorems are outside the formalization. See the
+\href{https://github.com/Aky-lab/collatz-record-passage/releases/tag/v1.1}{versioned source and checks}.
 \begin{thebibliography}{99}
 \bibitem{tao} T. Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum of Mathematics, Pi 10 (2022), e12. Numbering follows \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
 \bibitem{val} L. Valbuena, \href{https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/positive-stationary-envelope.tex}{\emph{A positive semicontinuous density for the Syracuse stationary law}}, preprint, revision a7275d5, unit-cylinder corollary.
